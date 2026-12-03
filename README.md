@@ -24,7 +24,7 @@ change. Each request owns its browser session and always attempts cleanup.
 ## Requirements
 
 - Python 3.11.5 or newer in the supported 3.11 through 3.14 series
-- [`uv`](https://docs.astral.sh/uv/) 0.12.3 for the documented frozen build
+- [`uv`](https://docs.astral.sh/uv/) 0.12.3 for the source-checkout workflow. Docker uses the version and digest pinned in the Dockerfile.
 - Chrome/Chromium, unless connecting through `BROWSER_USE_CDP_URL`
 - an API key for the selected hosted model provider (Ollama is keyless)
 
@@ -186,8 +186,24 @@ those pins and of `uv.lock` for review.
 docker build --target test -t mcp-browser-use:test .
 docker run --rm mcp-browser-use:test
 docker build -t mcp-browser-use:local .
+```
+
+Check that an MCP client can start the packaged server and discover its tools.
+
+```sh
+docker run --rm --network none --entrypoint fastmcp mcp-browser-use:local list --command mcp-browser-use --json
+```
+
+The JSON output lists `run_browser_agent`. This check runs offline without a
+provider key and exits after discovery. To use the server from your client,
+supply the provider settings in your local `.env` and start the stdio process.
+
+```sh
 docker run --rm -i --env-file .env mcp-browser-use:local
 ```
+
+Leave `CHROME_PATH` commented out in the copied example to use the container's
+bundled Chromium. A custom path must exist inside the container.
 
 The Docker context excludes local virtual environments, Git metadata, `.env`
 files and build caches; pass provider secrets only at runtime.
