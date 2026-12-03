@@ -77,7 +77,10 @@ jobs:
       - run: docker run --rm mcp-browser-use:test
       - run: docker build --tag mcp-browser-use:runtime .
       - run: docker run --rm --entrypoint python mcp-browser-use:runtime -c "from mcp_browser_use.server import app; assert app.name == 'mcp_browser_use'"
-      - run: docker run --rm --entrypoint chromium mcp-browser-use:runtime --version
+      - name: Check the configured Chromium with the example environment
+        run: >-
+          docker run --rm --network none --env-file .env.example --entrypoint sh
+          mcp-browser-use:runtime -ec 'exec "$CHROME_PATH" --version'
       - run: test "$(docker run --rm --entrypoint id mcp-browser-use:runtime -u)" = "10001"
       - name: Verify offline browser, image, and PDF boundaries
         run: >-
