@@ -1,6 +1,6 @@
 # Build with Python 3.14 and copy the pinned uv binary from its versioned image.
 # External images are pinned to reviewed manifest-list digests; Renovate refreshes them.
-FROM python:3.14-slim-bookworm@sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56 AS uv
+FROM python:3.14-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85 AS uv
 COPY --from=ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb /uv /uvx /bin/
 
 RUN apt-get update \
@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 CMD ["/app/.venv/bin/python", "-m", "pytest", "-q"]
 
-FROM python:3.14-slim-bookworm@sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56
+FROM python:3.14-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85
 
 WORKDIR /app
 
