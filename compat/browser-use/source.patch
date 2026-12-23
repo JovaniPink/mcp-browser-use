@@ -4,7 +4,7 @@
  [project]
  name = "browser-use"
 -description = "Open-source browser agent + hosted cloud browsers for AI agents, from $0.02/browser-hour"
-+description = "Browser-use 0.13.14 owned packaging compatibility candidate mcbu1 for MCP Browser Use"
++description = "Browser-use 0.13.14 owned packaging compatibility candidate mcbu2 for MCP Browser Use"
  authors = [{ name = "Gregor Zunic" }]
  version = "0.13.14"
  readme = "README.md"
@@ -24,7 +24,7 @@
 -    "mcp==2.1.1",
 -    "pypdf==6.16.2",
 +    "mcp==2.3.0",
-+    "pypdf==6.21.4",
++    "pypdf>=7.2.0",
      "reportlab==4.4.9",
      "cdp-use==1.4.5",
      "pyotp==2.9.0",

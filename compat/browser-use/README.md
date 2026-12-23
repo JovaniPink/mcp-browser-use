@@ -13,7 +13,7 @@ The source patch changes the package summary and declared dependency pins:
 | AnyIO | 4.12.1 | 4.14.2 |
 | MCP | 2.1.1 | 2.3.0 |
 | Pillow | 12.3.0 | 13.0.0 |
-| pypdf | 6.16.2 | 6.21.4 |
+| pypdf | 6.16.2 | >=7.2.0 (7.4.2 locked) |
 | browser-harness | 0.1.13 | 0.1.15 |
 
 The application separately pins FastMCP 4.2.6 and directly declares AnyIO 4.14.2
@@ -29,11 +29,11 @@ hash. `source.patch` applies to the verified upstream source manifest. The
 artifact is:
 
 ```text
-browser_use-0.13.14-1mcbu1-py3-none-any.whl
-SHA256: f2cce85e872041b6407d65ae14b635df10f1f443cda2c2e814169ea330e9bfd1
+browser_use-0.13.14-1mcbu2-py3-none-any.whl
+SHA256: acafdabb8007badf4d20db14e207eab825a556974e03f70070ee2e9718d32ae0
 ```
 
-The standard wheel build tag `1mcbu1`, explicit package summary, and provenance
+The standard wheel build tag `1mcbu2`, explicit package summary, and provenance
 identify this owned build. Distribution name `browser-use` and version `0.13.14`
 are retained so vulnerability tools continue to assess the upstream runtime
 identity. The full runtime audit includes this distribution.

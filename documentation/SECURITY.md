@@ -58,9 +58,9 @@ instructions.
 Use the complete repository checkout and committed `uv.lock` with `--frozen`
 for installation and runtime commands, or build the Docker image from that
 checkout. The candidate selects an owned browser-use 0.13.14 wheel with build
-tag `1mcbu1`; its packaging metadata permits the selected AnyIO 4.14.2,
+tag `1mcbu2`; its packaging metadata permits the selected AnyIO 4.14.2,
 FastMCP 4.2.6, MCP 2.3.0, browser-harness 0.1.15, Pillow 13.0.0, and pypdf
-6.21.4 graph. Python 3.11.5 remains the minimum to exclude the older vulnerable
+7.4.2 (`>=7.2.0`) graph. Python 3.11.5 remains the minimum to exclude the older vulnerable
 SoupSieve fallback.
 
 The [provenance record](../compat/browser-use/provenance.json), source patch,

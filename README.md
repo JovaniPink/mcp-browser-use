@@ -153,8 +153,8 @@ separates local results from pending hosted checks.
 ### Dependency release boundary
 
 The current candidate uses the owned
-`browser_use-0.13.14-1mcbu1-py3-none-any.whl`, FastMCP 4.2.6, AnyIO 4.14.2,
-MCP 2.3.0, browser-harness 0.1.15, Pillow 13.0.0, and pypdf 6.21.4. Its actual
+`browser_use-0.13.14-1mcbu2-py3-none-any.whl`, FastMCP 4.2.6, AnyIO 4.14.2,
+MCP 2.3.0, browser-harness 0.1.15, Pillow 13.0.0, and pypdf 7.4.2 (`>=7.2.0`). Its actual
 wheel metadata declares the changed requirements, so the ordinary resolver and
 dependency checks still apply. Python 3.11.5 remains the minimum to exclude the
 older vulnerable SoupSieve fallback.
