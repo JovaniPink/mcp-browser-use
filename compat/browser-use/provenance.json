@@ -13,8 +13,8 @@
   },
   "patch": {
     "path": "source.patch",
-    "sha256": "b2db76d2b49d46b56c727c3cbffa30ec4a7c45c040740b253f96b78ca3e12ca3",
-    "patched_pyproject_sha256": "6062928b456a75a472d27af70367f4d309384853f28e0bf9fbd9af4ba0116cd7",
+    "sha256": "08b4e227ecb9956b9162281483cc0327b32ea6444b100e06b5d8787d05a772a1",
+    "patched_pyproject_sha256": "04bc519dabe4d283a852f650006a8791ea35c49493b2eaf000bb2baa2c508342",
     "runtime_source_changes": []
   },
   "build": {
@@ -22,18 +22,18 @@
     "hatchling": "1.32.0",
     "wheel": "0.48.0",
     "source_date_epoch": "1795046400",
-    "build_tag": "1mcbu1",
+    "build_tag": "1mcbu2",
     "python_tag": "py3",
     "abi_tag": "none",
     "platform_tag": "any",
     "python": "3.14.7"
   },
   "artifact": {
-    "filename": "browser_use-0.13.14-1mcbu1-py3-none-any.whl",
-    "sha256": "f2cce85e872041b6407d65ae14b635df10f1f443cda2c2e814169ea330e9bfd1",
+    "filename": "browser_use-0.13.14-1mcbu2-py3-none-any.whl",
+    "sha256": "acafdabb8007badf4d20db14e207eab825a556974e03f70070ee2e9718d32ae0",
     "name": "browser-use",
     "version": "0.13.14",
-    "summary": "Browser-use 0.13.14 owned packaging compatibility candidate mcbu1 for MCP Browser Use",
+    "summary": "Browser-use 0.13.14 owned packaging compatibility candidate mcbu2 for MCP Browser Use",
     "requires_dist": [
       "aiohttp==3.14.5",
       "anthropic<2.0.0,>=0.76.0",
@@ -63,7 +63,7 @@
       "pydantic==2.13.5",
       "pyobjc==12.1; platform_system == 'darwin'",
       "pyotp==2.9.0",
-      "pypdf==6.21.4",
+      "pypdf>=7.2.0",
       "python-docx==1.2.0",
       "python-dotenv==1.2.2",
       "reportlab==4.4.9",
@@ -286,6 +286,6 @@
   "advisory_identity": {
     "name": "browser-use",
     "version": "0.13.14",
-    "reason": "All shipped runtime files are byte-identical to the verified upstream 0.13.14 sdist. Owned packaging differences are identified by wheel build tag 1mcbu1, the explicit Summary, declared dependency metadata, source patch, and artifact hash. The ordinary audit must include this distribution without suppressions."
+    "reason": "All shipped runtime files are byte-identical to the verified upstream 0.13.14 sdist. Owned packaging differences are identified by wheel build tag 1mcbu2, the explicit Summary, declared dependency metadata, source patch, and artifact hash. The ordinary audit must include this distribution without suppressions."
   }
 }

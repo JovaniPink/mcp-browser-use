@@ -39,7 +39,9 @@ def verify(directory: Path) -> dict:
         tags = email.message_from_bytes(archive.read(prefix + "WHEEL"))
         require(metadata["Name"] == "browser-use", "unexpected package name")
         require(metadata["Version"] == "0.13.14", "unexpected source version")
-        require(tags["Build"] == "1mcbu1", "owned build tag is missing")
+        expected_build_tag = provenance["build"]["build_tag"]
+        require(bool(expected_build_tag), "owned build tag is missing")
+        require(tags["Build"] == expected_build_tag, "owned build tag is missing")
         require(
             metadata["Summary"] == artifact["summary"],
             "owned build identification is missing",
