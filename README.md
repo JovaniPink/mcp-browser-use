@@ -146,9 +146,12 @@ CI is configured to run the functional gates on Python 3.11, 3.12, 3.13, and
 container must pass browser/document and MCP subprocess probes as UID 10001
 with networking disabled. A separate required job exports the exact runtime
 graph and runs an unsuppressed `pip-audit`, including the owned distribution.
-These gates remain necessary on the final published head; the
-[validation receipt](documentation/validation/owned-runtime-compatibility-2026-11-25.md)
-separates local results from pending hosted checks.
+These gates remain necessary on the final published head. Under the owner's
+local-first verification policy, running the canonical CI commands in a clean
+isolated checkout verifies code, build, and audit status without spending
+hosted Actions minutes; the
+[November 25 validation receipt](documentation/validation/owned-runtime-compatibility-2026-11-25.md)
+preserves the historical `1mcbu1` baseline.
 
 ### Dependency release boundary
 
@@ -167,10 +170,12 @@ tag, explicit summary, source patch, archive and artifact hashes, and
 from the published distribution. No advisory is allowlisted or skipped.
 
 [Decision 0002](documentation/decisions/0002-owned-repository-compatibility-build.md)
-records the accepted bounded checkout/container delivery contract. It takes
-effect only when PR #51 is merged after its mandatory checks pass, including
-compatibility, audit, matrix, source-build, and container gates. Local results
-do not establish completed adoption or qualify a release. The
+records the accepted bounded checkout/container delivery contract adopted on
+`main` in PR #51 (`1mcbu1`) and updated to `1mcbu2` (`pypdf>=7.2.0`) in PR #66.
+Local verification results do not establish completed adoption or qualify an
+external release; [issue #65](https://github.com/JovaniPink/mcp-browser-use/issues/65)
+remains open while unsuppressed `pip-audit` reports the upstream-unfixed
+`pillow==13.0.0` advisory (`CVE-2026-137940`). The
 [earlier decision](documentation/decisions/0001-hold-unsafe-runtime-resolution.md)
 and [upstream-only audit](documentation/validation/runtime-follow-up-2026-11-25.md)
 remain historical evidence. No standalone application-wheel publication,
@@ -220,10 +225,10 @@ VM for untrusted tasks. The OS clipboard actions from the older implementation
 were removed. See [SECURITY.md](./documentation/SECURITY.md).
 
 The complete documentation map and active dependency decision record are in
-[documentation/README.md](documentation/README.md). The Python 3.14/browser-use
-dependency migration remains unreleased until all checks on the final head and
-the reviewed integration pass; do not suppress the audit or bypass dependency
-metadata to make it pass.
+[documentation/README.md](documentation/README.md). No external release is
+qualified while the unsuppressed runtime dependency audit remains open in
+[issue #65](https://github.com/JovaniPink/mcp-browser-use/issues/65); do not
+suppress the audit or bypass dependency metadata to make it pass.
 
 ## Troubleshooting
 
