@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 import os
 from dataclasses import dataclass
 
@@ -47,6 +48,9 @@ def _env_optional_float(name: str, *, minimum: float, maximum: float) -> float |
     try:
         value = float(raw_value)
     except ValueError:
+        logger.warning("Invalid float for %s; using the provider default", name)
+        return None
+    if not math.isfinite(value):
         logger.warning("Invalid float for %s; using the provider default", name)
         return None
     return max(minimum, min(maximum, value))
