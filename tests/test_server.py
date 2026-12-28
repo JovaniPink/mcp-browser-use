@@ -120,7 +120,16 @@ def test_runtime_config_defaults_leave_temperature_to_the_provider(monkeypatch):
 
 @pytest.mark.parametrize(
     ("raw", "expected"),
-    (("0.7", 0.7), ("9", 2.0), ("-1", 0.0), ("warm", None), ("  ", None)),
+    (
+        ("0.7", 0.7),
+        ("9", 2.0),
+        ("-1", 0.0),
+        ("warm", None),
+        ("  ", None),
+        ("nan", None),
+        ("inf", None),
+        ("-inf", None),
+    ),
 )
 def test_runtime_config_bounds_temperature(monkeypatch, raw, expected):
     monkeypatch.setenv("MCP_TEMPERATURE", raw)

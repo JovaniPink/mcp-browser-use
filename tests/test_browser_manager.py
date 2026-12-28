@@ -176,3 +176,16 @@ def test_remote_supplied_profile_preserves_args(mode):
     assert session.browser_profile.args == profile.args == caller_args
     if "cdp_url" in mode:
         assert session.cdp_url == mode["cdp_url"]
+
+
+@pytest.mark.parametrize("raw_port", ["0", "-1", "65536", "99999", "not-a-port"])
+def test_from_env_ignores_out_of_range_debugging_port(monkeypatch, caplog, raw_port):
+    """Out-of-range or malformed TCP ports are ignored rather than emitting bad URLs."""
+
+    monkeypatch.setenv("CHROME_DEBUGGING_PORT", raw_port)
+
+    with caplog.at_level(logging.WARNING, logger=browser_manager.__name__):
+        config = browser_manager.BrowserEnvironmentConfig.from_env()
+
+    assert config.cdp_url is None
+    assert "Invalid CHROME_DEBUGGING_PORT" in caplog.text

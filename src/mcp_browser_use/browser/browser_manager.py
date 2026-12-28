@@ -42,8 +42,12 @@ class BrowserPersistenceConfig:
         port_value = os.getenv("CHROME_DEBUGGING_PORT")
         if port_value:
             try:
-                debugging_port = int(port_value)
+                parsed_port = int(port_value)
             except ValueError:
+                parsed_port = None
+            if parsed_port is not None and 1 <= parsed_port <= 65535:
+                debugging_port = parsed_port
+            else:
                 logger.warning(
                     "Invalid CHROME_DEBUGGING_PORT=%r, ignoring debug port setting.",
                     port_value,
